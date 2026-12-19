@@ -1,0 +1,121 @@
+/* 〈계약 결혼인데 시댁이 마왕성입니다〉 사이트의 꼴(제작가이드 8-5 '작품마다의 꼴', 2026-12-19 사이트 새 틀).
+   공통 틀 crack-site.css 다음에 ?v= 꼬리로 부른다. 자리와 차례는 건드리지 않는다.
+   방향(공개준비 5절 '색과 분위기'): 밤의 짙은 남색과 은빛 등불, 해의 나라의 금색. 제목 그림(청첩장의 은박 세리프, 뿔 달린 반지)에 맞춘다.
+   장식은 셋: ① 절 머리의 작은 혼인 반지(CSS로 그림. 은빛 고리에 금빛 알)
+   ② 밀랍 인장(인물 카드 모서리의 로마 숫자, 계약서 끝의 인장, 처음 인연 칸)
+   ③ 양피지 계약서(혼인 계약서 절, 배우자 신상, 역할의 신상 보기).
+   바탕은 별이 성긴 밤하늘과 오른쪽 위의 달빛. 움직이는 장식은 없다.
+   대비는 sidaek_site.py 끝에서 잰다(글자 4.5:1 이상). */
+:root{
+  --bg:#0c0f22; --panel:#141a33; --panel2:#1c2342; --line:rgba(197,205,240,.22);
+  --text:#ece8f4; --muted:#aeabc6; --accent:#c5cdf0; --accent-ink:#10132a; --accent2:#e3be6c;
+  --paper:#f2ead8; --paper-ink:#2b2236; --paper-muted:#6b5a4a; --seal:#8e1f2c;
+  --font-head:"Nanum Myeongjo","Noto Serif KR",serif;
+  --font-label:"Cormorant Garamond","Times New Roman",serif;
+  --label-track:.2em;
+  --radius:6px; --btn-radius:999px; --chip-radius:999px;
+  --frame:1px solid rgba(197,205,240,.34);
+  --head-mark:"";
+}
+body{background:
+  radial-gradient(ellipse 55% 38% at 88% -6%,rgba(197,205,240,.17),transparent 70%) fixed,
+  radial-gradient(ellipse 70% 40% at 10% 112%,rgba(227,190,108,.07),transparent 70%) fixed,
+  radial-gradient(circle,rgba(236,232,244,.5) 0 .8px,transparent 1.3px) 0 0/97px 89px fixed,
+  radial-gradient(circle,rgba(236,232,244,.3) 0 .7px,transparent 1.2px) 41px 57px/151px 137px fixed,
+  var(--bg)}
+h1,h2,h3,h4,.brand,.hero .one,.pcard .nm b,.pm h3{font-weight:800}
+.sec-head .idx,.brand small,.k,.area,.plabel,.manual>header .n,.ptabs button small{font-weight:600}
+
+/* 머리 띠: 아래에 은빛 두 줄 */
+.topbar{border-bottom:1px solid rgba(197,205,240,.45);box-shadow:0 2px 0 rgba(12,15,34,1),0 3px 0 rgba(227,190,108,.22)}
+.brand small{font-family:var(--font-label);font-size:.7rem}
+
+/* ① 절 머리의 작은 혼인 반지 */
+.sec-head .idx{color:var(--accent);display:inline-flex;align-items:center;gap:.6rem;font-size:.86rem}
+.sec-head .idx::before{content:"";width:13px;height:13px;border-radius:50%;flex:none;border:2px solid var(--accent);margin-top:4px;
+  box-shadow:0 -5px 0 -3px var(--accent2)}
+.sec-head{border-bottom:1px solid var(--line);padding-bottom:.9rem}
+.sec-head h2 .dot{color:var(--accent2)}
+.strip b{color:var(--accent);font-weight:800}
+.strip{border-color:var(--line)}
+
+/* 상자: 은박 가는 안쪽 테 */
+.box,.fac,.stat{border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px rgba(197,205,240,.14);
+  background:linear-gradient(180deg,rgba(197,205,240,.05),transparent 45%),var(--panel)}
+.fac,.stat{border-top:3px solid var(--fc,var(--accent))}
+.filters button,.ptabs button{border-color:var(--line)}
+.filters button[data-f="love"]{border-color:rgba(227,190,108,.6)}
+.filters button[data-f="love"] b{color:var(--accent2)}
+.ptabs button small{font-family:var(--font-label);letter-spacing:.12em}
+.pcard:hover .ph{border-color:var(--accent)}
+.hero figure,.place figure,.pcard .ph{box-shadow:0 10px 30px rgba(0,0,0,.45)}
+
+/* ② 밀랍 인장: 카드 모서리의 로마 숫자, 연애 표, 처음 인연, 공개 예정 */
+.people{counter-reset:seal}
+.people li{counter-increment:seal}
+.pcard .ph{position:relative}
+.pcard .ph::before{content:counter(seal,upper-roman);position:absolute;top:8px;left:8px;z-index:1;min-width:30px;height:30px;padding:0 .45rem;
+  display:grid;place-items:center;border-radius:999px;font-family:var(--font-label);font-weight:700;font-size:.82rem;letter-spacing:.04em;
+  background:radial-gradient(circle at 35% 30%,#b0323f,var(--seal) 60%,#5e121c);color:#f6dfa6;box-shadow:0 1px 0 rgba(0,0,0,.5),inset 0 0 0 2px rgba(0,0,0,.18)}
+.pcard .love{position:absolute;top:10px;right:10px;z-index:1;font-size:.72rem;line-height:1;padding:.3rem .55rem;border-radius:999px;
+  background:rgba(12,15,34,.78);color:var(--accent2);border:1px solid rgba(227,190,108,.55)}
+.tag{border:1px solid var(--accent);color:var(--accent);background:transparent;font-family:var(--font-label);font-weight:700;font-size:.78rem;letter-spacing:.06em}
+.pm .bond{color:var(--accent2);font-weight:700}
+.play[aria-disabled="true"]{border:1px dashed var(--accent);color:var(--accent);background:rgba(197,205,240,.06);opacity:1}
+.pm .chips span{background:transparent;border:1px solid var(--line);color:var(--accent)}
+
+/* ③ 양피지: 혼인 계약서, 배우자 신상, 역할의 신상 보기 */
+.role-card pre,.form,.contract{background:var(--paper);color:var(--paper-ink);border:1px solid #cdb98f;border-radius:3px;box-shadow:3px 4px 0 rgba(0,0,0,.35);
+  background-image:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 100% 100%,rgba(140,110,60,.16),transparent 55%)}
+.role-card pre{font-family:var(--font-head);line-height:1.7}
+.form dt{color:var(--paper-muted)}
+.form h4{color:var(--seal);font-family:var(--font-head);letter-spacing:.04em}
+.role-card .pic{background:radial-gradient(ellipse at 50% 120%,rgba(227,190,108,.32),transparent 65%),linear-gradient(180deg,#121735,#2a2142);display:grid;place-items:center}
+.role-card .pic img{width:88px;height:88px;object-fit:contain}
+.code{background:#090b1a;border:1px solid var(--line);color:#e6e2f0}
+.manual>header .n{color:var(--accent2);font-family:var(--font-label);font-size:.9rem}
+
+/* 혼인 계약서 */
+.contract{position:relative;max-width:760px;margin:0 auto;padding:clamp(22px,4vw,44px) clamp(20px,5vw,56px) clamp(70px,8vw,90px);font-family:var(--font-head)}
+.contract h3{text-align:center;font-size:clamp(1.5rem,3vw,1.9rem);margin:0;letter-spacing:.3em;color:var(--paper-ink)}
+.contract .sub{text-align:center;color:var(--paper-muted);font-size:.9rem;margin:.3rem 0 1.4rem}
+.contract ol{list-style:none;margin:0;padding:0;counter-reset:jo}
+.contract li{counter-increment:jo;display:grid;grid-template-columns:4.2rem 1fr;gap:.6rem;padding:.55rem 0;border-bottom:1px solid rgba(107,90,74,.25);font-size:1.02rem}
+.contract li::before{content:"제" counter(jo) "조";color:var(--seal);font-weight:800}
+.contract li.last{font-weight:800}
+.contract .rider{display:grid;grid-template-columns:4.2rem 1fr;gap:.6rem;padding:.8rem 0 0;font-size:.95rem;color:var(--paper-ink)}
+.contract .rider b{color:var(--seal)}
+.contract .sign{display:flex;justify-content:space-between;gap:1rem;margin-top:1.4rem;font-size:.9rem;color:var(--paper-muted)}
+.contract .sign span{border-bottom:1px solid rgba(43,34,54,.5);padding:0 .4rem .2rem;min-width:9em;text-align:left}
+.contract .seal{position:absolute;right:clamp(16px,4vw,40px);bottom:clamp(14px,2.5vw,24px);width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#b0323f,var(--seal) 60%,#5e121c);box-shadow:0 2px 0 rgba(0,0,0,.35),inset 0 0 0 4px rgba(0,0,0,.15)}
+.contract .seal::before{content:"";position:absolute;inset:16px 15px 18px;border:2px solid rgba(246,223,166,.85);border-radius:50% 50% 45% 45%;
+  border-top-color:transparent;transform:rotate(180deg)}
+.contract-note{max-width:760px;margin:1.2rem auto 0;color:var(--muted);font-size:.93rem}
+
+/* 장소 탭 두 줄(흑요성 안, 아랫도시) */
+.plabel{font-family:var(--font-label);font-size:.86rem;letter-spacing:.18em;color:var(--muted);margin:.2rem 0 .4rem}
+.ptabs+.plabel{margin-top:.4rem}
+
+/* 엔딩 그림 줄(이름 없이 그림만) */
+.endings{display:grid;grid-template-columns:repeat(var(--n,9),1fr);gap:10px;margin:1.2rem 0 0;padding:0;list-style:none}
+.endings li{border-radius:var(--radius);overflow:hidden;border:var(--frame);aspect-ratio:1005/1490;background:var(--panel)}
+.endings img{width:100%;height:100%;object-fit:cover}
+@media (max-width:1000px){.endings{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){.endings{grid-template-columns:repeat(3,1fr)}.role-card .pic img{width:68px;height:68px}}
+
+/* 입장 절의 썸네일 */
+.enter .poster{width:min(270px,70%);margin:0 auto 1.4rem;border-radius:var(--radius);overflow:hidden;border:var(--frame);box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.enter .poster img{width:100%;height:auto}
+
+/* 아닌 척해도 들키는 것, 하루의 흐름 */
+.tells{list-style:none;margin:0;padding:0}
+.tells li{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.tells b{color:var(--accent);font-family:var(--font-head)}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;list-style:none;counter-reset:s}
+.flow4 li{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:.75rem .75rem;font-size:.9rem;line-height:1.55;counter-increment:s}
+.flow4 li::before{content:counter(s,upper-roman);display:block;font-family:var(--font-label);font-weight:700;color:var(--accent2);font-size:.9rem}
+.flow4 b{display:block;font-family:var(--font-head);font-size:1.05rem}
+@media (max-width:900px){.flow4{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.tells li{grid-template-columns:1fr;gap:.1rem}
+  .contract li,.contract .rider{grid-template-columns:3.3rem 1fr;gap:.4rem;font-size:.95rem}.contract .sign{margin-right:64px}}
